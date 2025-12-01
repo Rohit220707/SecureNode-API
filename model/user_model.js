@@ -1,11 +1,27 @@
 const mongoose = require("mongoose");
 
-const userSchema = new mongoose.Schema({
-    name:{type:String, required:true},
-    email:{type:String, required:true, unique:true},
-    address:String,
-    hashedPassword:{type:String, required:true},
-    profileImg:{type:String, default:"https://www.pngall.com/wp-content/uploads/5/Profile-PNG-High-Quality-Image.png"}
-});
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    address: { type: String },
+    hashedPassword: { type: String, required: true },
+    profileImg: { type: String },
 
-module.exports = mongoose.model("users", userSchema);
+    // NEW FIELDS 👇
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+    refreshToken: {
+      type: String,
+      default: null,
+    },
+    resetOTP: { type: String },
+    resetOTPExpires: { type: Date },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("User", userSchema);
